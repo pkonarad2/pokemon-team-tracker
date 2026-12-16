@@ -4,10 +4,10 @@
 
 **App Description:** Pokemon Team Tracker lets users to build, view, and update a team of up to six Pokemon by username. Users can customize their Pokemon.
 
-**YouTube Video Link:** https://youtu.be/FAqBH06SCdA
+**YouTube Video Link:** <https://youtu.be/FAqBH06SCdA>
 
-**APIs:** PokeAPI (https://pokeapi.co/) provides Pokemon names and sprites. The PokeAPI sprite repository(https://github.com/PokeAPI/sprites/tree/master/sprites/items) supplies the Poke Ball images.
+**APIs:** PokeAPI (<https://pokeapi.co/>), PokeAPI Sprite Repository (<https://github.com/PokeAPI/sprites/tree/master/sprites/items>)
 
-**Contact Email:** pkonarad@terpmail.umd.edu
+**Contact Email:** <pkonarad@terpmail.umd.edu>
 
-**Deployed App Link:** https://pokemon-team-tracker.onrender.com/
+**Deployed App Link:** <https://pokemon-team-tracker.onrender.com/>
