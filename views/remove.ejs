@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include("head", { title: "Remove From Team" }) %>
+<body>
+    <h1>Remove From Team</h1>
+    <% if (error) { %>
+        <p role="alert"><%= error %></p>
+    <% } %>
+    <% if (team && team.length > 0) { %>
+        <form action="/remove" method="post">
+            <input type="hidden" name="username" value="<%= username %>">
+            <label for="pokemon"><%= username %>’s team</label>
+            <select id="pokemon" name="pokemon" required>
+                <option value="">Choose a Pokemon</option>
+                <% for (const member of team) { %>
+                    <option value="<%= member.pokemon %>"><%= displayName(member.pokemon) %></option>
+                <% } %>
+            </select>
+            <button type="submit">Remove From Team</button>
+        </form>
+    <% } else { %>
+        <% if (team) { %>
+            <p><%= username %> has no Pokemon to remove.</p>
+        <% } %>
+        <form action="/remove" method="get">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" value="<%= username %>" required>
+            <button type="submit">Load Team</button>
+        </form>
+    <% } %>
+    <a href="/">Return to homepage</a>
+</body>
+</html>

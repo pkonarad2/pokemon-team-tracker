@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include("head", { title: "Pokemon Team Tracker" }) %>
+<body>
+    <h1>Pokemon Team Tracker</h1>
+    <form action="/add" method="get">
+        <button type="submit">Add To Team</button>
+    </form>
+    <form action="/remove" method="get">
+        <button type="submit">Remove From Team</button>
+    </form>
+    <form action="/check" method="get">
+        <button type="submit">Check Team</button>
+    </form>
+</body>
+</html>

@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include("head", { title: "Pokemon Removed" }) %>
+<body>
+    <h1>Pokemon Removed</h1>
+    <p>Removed <%= displayName(removed.pokemon) %> from <%= username %>’s team.</p>
+    <%- include("member", { member: removed }) %>
+    <%- include("teamList") %>
+    <a href="/">Return to homepage</a>
+</body>
+</html>

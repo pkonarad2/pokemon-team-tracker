@@ -1,0 +1,8 @@
+<div class="member">
+    <img src="<%= member.sprite %>" alt="" width="96" height="96">
+    <strong><%= member.shiny ? "Shiny " : "" %><%= displayName(member.pokemon) %></strong>
+    <span>
+        <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/<%= member.ball %>.png" alt="" width="30" height="30">
+        <%= balls[member.ball] %>
+    </span>
+</div>

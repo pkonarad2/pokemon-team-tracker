@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include("head", { title: "Add To Team" }) %>
+<body>
+    <h1>Add To Team</h1>
+    <p>Each team can have up to <%= teamLimit %> Pokemon.</p>
+    <% if (names.length > 0) { %>
+        <% if (error) { %>
+            <p role="alert"><%= error %></p>
+        <% } %>
+        <form action="/add" method="post">
+            <p>
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" value="<%= username %>" required>
+            </p>
+            <p>
+                <label for="pokemon">Pokemon</label>
+                <input type="text" id="pokemon" name="pokemon" list="pokemonNames" value="<%= input %>" required>
+                <datalist id="pokemonNames">
+                    <% for (const pokemon of names) { %>
+                        <option value="<%= pokemon.label %>" data-id="<%= pokemon.id %>"></option>
+                    <% } %>
+                </datalist>
+            </p>
+            <p>
+                <label><input type="checkbox" name="shiny" <%= shiny ? "checked" : "" %>> Shiny</label>
+            </p>
+            <p>
+                <label for="ball">Poke Ball</label>
+                <select id="ball" name="ball">
+                    <% for (const [id, label] of Object.entries(balls)) { %>
+                        <option value="<%= id %>" <%= ball === id ? "selected" : "" %>><%= label %></option>
+                    <% } %>
+                </select>
+            </p>
+            <button type="submit">Add To Team</button>
+        </form>
+        <script>
+            const pokemon = document.getElementById("pokemon");
+            pokemon.form.addEventListener("submit", event => {
+                const name = pokemon.value.trim().toLowerCase();
+                for (const option of pokemon.list.options) {
+                    if (option.value.toLowerCase() === name || option.dataset.id === name) {
+                        return;
+                    }
+                }
+                event.preventDefault();
+                pokemon.setCustomValidity("Invalid Pokemon name. Choose a Pokemon from the list.");
+                pokemon.reportValidity();
+            });
+            pokemon.addEventListener("input", () => pokemon.setCustomValidity(""));
+        </script>
+    <% } else { %>
+        <p>Could not load Pokemon names. <a href="/add">Try again</a></p>
+    <% } %>
+    <a href="/">Return to homepage</a>
+</body>
+</html>

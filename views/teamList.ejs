@@ -1,0 +1,12 @@
+<h2><%= username %>’s team (<%= team.length %>/<%= teamLimit %>)</h2>
+<% if (team.length === 0) { %>
+    <p>This team has no Pokemon yet.</p>
+<% } else { %>
+    <ul>
+        <% for (const member of team) { %>
+            <li>
+                <%- include("member", { member }) %>
+            </li>
+        <% } %>
+    </ul>
+<% } %>
